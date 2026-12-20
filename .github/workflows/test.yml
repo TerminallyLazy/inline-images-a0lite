@@ -1,0 +1,23 @@
+name: Plugin tests
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        python: ['3.12', '3.15']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+      - name: Install and test against A0 Lite
+        run: |
+          uv venv --python ${{ matrix.python }}
+          uv pip install --python .venv/bin/python --target "$RUNNER_TEMP/host" a0lite==0.16.0
+          .venv/bin/python install.py
+          A0LITE_APP="$RUNNER_TEMP/host" .venv/bin/python -B -m unittest discover -s tests -v

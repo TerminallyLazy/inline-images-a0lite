@@ -1,0 +1,9 @@
+{
+  "name": "terminallylazy/inline_images",
+  "title": "Inline Images",
+  "description": "See pasted images, /image attachments and agent screenshots inline in your terminal conversation.",
+  "categories": ["images", "terminal", "interface"],
+  "version": "0.1.0",
+  "a0lite": ">=0.16,<1",
+  "disabled": true
+}
